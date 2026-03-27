@@ -49,7 +49,7 @@ export default function Questionnaire({ onComplete }) {
   return (
     <div className="questionnaire">
       {/* Progress bar */}
-      <div className="progress-bar-wrap">
+      <div className="progress-bar-wrap" role="progressbar" aria-valuenow={currentIndex + 1} aria-valuemin={1} aria-valuemax={QUESTIONS.length} aria-label={`質問 ${currentIndex + 1} / ${QUESTIONS.length}`}>
         <div className="progress-bar-bg">
           <div
             className="progress-bar-fill"
@@ -66,10 +66,12 @@ export default function Questionnaire({ onComplete }) {
         <div className="question-category">{question.category}</div>
         <h2 className="question-text">{question.text}</h2>
 
-        <div className="options-grid">
+        <div className="options-grid" role="radiogroup" aria-label={question.text}>
           {question.options.map((option, i) => (
             <button
               key={i}
+              role="radio"
+              aria-checked={selected === i}
               className={`option-btn ${selected === i ? 'selected' : ''}`}
               onClick={() => handleSelect(i)}
             >
