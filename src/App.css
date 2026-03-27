@@ -614,3 +614,17 @@ html, body, #root {
 }
 
 .btn-retry:hover { border-color: var(--border2); color: var(--text); }
+
+/* ── Mobile Responsive ───────────────────────────────────── */
+@media (max-width: 640px) {
+  .intro-card { padding: 28px 20px; }
+  .intro-title { font-size: 22px; }
+  .intro-types { flex-direction: column; }
+  .question-card { padding: 24px 18px; }
+  .question-text { font-size: 16px; }
+  .result-screen { padding: 20px 12px 40px; }
+  .chart-panel { padding: 16px; }
+  .result-card { padding: 16px; }
+  .two-col { grid-template-columns: 1fr; }
+  .bt-banner { flex-direction: column; gap: 10px; }
+}
