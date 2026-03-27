@@ -443,7 +443,9 @@ export function calculateResult(answers) {
   const motivationCounts = { earn_money: 0, keep_running: 0, vision: 0, org_builder: 0 };
 
   answers.forEach((optionIndex, questionIndex) => {
-    const option = QUESTIONS[questionIndex].options[optionIndex];
+    const question = QUESTIONS[questionIndex];
+    if (!question || optionIndex < 0 || optionIndex >= question.options.length) return;
+    const option = question.options[optionIndex];
     xTotal += option.scores.x ?? 0;
     yTotal += option.scores.y ?? 0;
     capitalTotal += option.scores.capital ?? 0;
@@ -464,14 +466,16 @@ export function calculateResult(answers) {
   const yNorm = normalize(yTotal, AXIS_RANGES.y);
   const btNorm = normalize(businessTypeTotal, AXIS_RANGES.businessType);
 
-  // Capital → z value (0–100) for bubble size
+  // Capital → z value (10–100) for bubble size
   const capRange = AXIS_RANGES.capital;
-  const capitalNorm =
-    ((capitalTotal - capRange.min) / (capRange.max - capRange.min)) * 90 + 10;
+  const capSpan = capRange.max - capRange.min;
+  const capitalNorm = capSpan === 0
+    ? 55
+    : ((capitalTotal - capRange.min) / capSpan) * 90 + 10;
 
-  // Primary motivation
+  // Primary motivation (default to 'keep_running' if all counts are zero)
   const sortedMotivation = Object.entries(motivationCounts).sort((a, b) => b[1] - a[1]);
-  const primaryMotivation = sortedMotivation[0][0];
+  const primaryMotivation = sortedMotivation.length > 0 ? sortedMotivation[0][0] : 'keep_running';
 
   // Business type (positive = profit_first, negative = mission_first)
   const primaryBusinessType = btNorm >= 0 ? 'profit_first' : 'mission_first';
