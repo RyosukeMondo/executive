@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import Questionnaire from './components/Questionnaire';
 import BubbleChart from './components/BubbleChart';
 import ResultCard from './components/ResultCard';
@@ -87,17 +87,26 @@ export default function App() {
   const [phase, setPhase] = useState('intro'); // 'intro' | 'questionnaire' | 'result'
   const [result, setResult] = useState(null);
 
-  const handleStart = () => setPhase('questionnaire');
+  const scrollToTop = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleStart = () => {
+    setPhase('questionnaire');
+    scrollToTop();
+  };
 
   const handleComplete = (answers) => {
     const r = calculateResult(answers);
     setResult(r);
     setPhase('result');
+    scrollToTop();
   };
 
   const handleRetry = () => {
     setResult(null);
     setPhase('intro');
+    scrollToTop();
   };
 
   return (
