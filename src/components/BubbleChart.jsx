@@ -20,7 +20,7 @@ const BubbleDot = (props) => {
   const isUser = payload.isUser;
   const r = isUser ? payload.r : payload.r * 0.85;
 
-  if (!cx || !cy) return null;
+  if (cx == null || cy == null) return null;
   return (
     <g>
       {isUser && (
