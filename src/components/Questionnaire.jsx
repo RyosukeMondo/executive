@@ -16,7 +16,7 @@ export default function Questionnaire({ onComplete }) {
   };
 
   const handleNext = () => {
-    if (selected === -1) return;
+    if (selected === -1 || animating) return;
     const newAnswers = [...answers];
     newAnswers[currentIndex] = selected;
     setAnswers(newAnswers);
@@ -26,20 +26,22 @@ export default function Questionnaire({ onComplete }) {
       return;
     }
 
+    const nextIndex = currentIndex + 1;
     setAnimating(true);
     setTimeout(() => {
-      setCurrentIndex((i) => i + 1);
-      setSelected(newAnswers[currentIndex + 1] ?? -1);
+      setCurrentIndex(nextIndex);
+      setSelected(newAnswers[nextIndex] ?? -1);
       setAnimating(false);
     }, 200);
   };
 
   const handleBack = () => {
-    if (currentIndex === 0) return;
+    if (currentIndex === 0 || animating) return;
+    const prevIndex = currentIndex - 1;
     setAnimating(true);
     setTimeout(() => {
-      setCurrentIndex((i) => i - 1);
-      setSelected(answers[currentIndex - 1] ?? -1);
+      setCurrentIndex(prevIndex);
+      setSelected(answers[prevIndex] ?? -1);
       setAnimating(false);
     }, 200);
   };
@@ -81,14 +83,14 @@ export default function Questionnaire({ onComplete }) {
           <button
             className="btn-secondary"
             onClick={handleBack}
-            disabled={currentIndex === 0}
+            disabled={currentIndex === 0 || animating}
           >
             ← 前へ
           </button>
           <button
             className="btn-primary"
             onClick={handleNext}
-            disabled={selected === -1}
+            disabled={selected === -1 || animating}
           >
             {isLast ? '診断結果を見る →' : '次へ →'}
           </button>
